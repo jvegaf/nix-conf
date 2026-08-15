@@ -62,6 +62,16 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    yazi.url = "github:sxyazi/yazi";
+    hardware.url = "github:NixOS/nixos-hardware/master";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    stylix.url = "github:nix-community/stylix";
+
+    nixvim.url = "github:nix-community/nixvim";
+    nixvim.inputs.flake-parts.follows = "flake-parts";
+    razerdaemon.url = "github:encomjp/razer-control-revived";
+    razerdaemon.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -322,6 +332,11 @@
         #   profile = "workstation";           # workstation, server, laptop, gaming, development, minimal
         # };
         #
+        razer-blade = flakeUtils.mkSystem {
+          hostname = "razer-blade"; # must match the hosts/ directory
+          profile = "development"; # workstation, server, laptop, gaming, development, minimal
+        };
+
         # my-server = flakeUtils.mkSystem {
         #   hostname = "my-server";
         #   profile = "server";
