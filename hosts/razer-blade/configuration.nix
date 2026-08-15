@@ -1,6 +1,6 @@
 # razer-blade Configuration - Preset-Based
 # Generated using: just new-host razer-blade laptop
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -9,7 +9,7 @@
     # ../../modules/presets
     ../../modules/core
     ../../modules/desktop
-    ../../modules/hardware/power-management.nix
+    ../../modules/hardware/
     ../../modules/development
   ];
 
@@ -25,6 +25,7 @@
     desktop = {
       audio.enable = true;
       hyprland.enable = true;
+      waybar.enable = true;
     };
 
     hardware.detection = {
@@ -58,10 +59,10 @@
     group = "users";
   };
 
-  home-manager.users.user = import ./home.nix;
+  home-manager.users.th3g3ntl3man = import ./home.nix;
   # Host-specific customizations (override preset defaults)
   # Example:
-  # environment.systemPackages = with pkgs; [ custom-package ];
+  environment.systemPackages = with pkgs; [ neovim yazi git zellij curl wget tree ];
   # services.myservice.enable = true;
 
   # Host-specific hardware configuration

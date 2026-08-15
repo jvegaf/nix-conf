@@ -12,7 +12,8 @@
   imports = [
     # Recommended for development
     # ../profiles/gnome.nix
-    ../profiles/hyprland.nix # Popular with developers
+    ../../home/profiles/base.nix
+    ../../home/profiles/hyprland.nix # Popular with developers
     # ../profiles/niri.nix
   ];
 
@@ -27,6 +28,9 @@
   programs = {
     # Let Home Manager manage itself
     home-manager.enable = true;
+
+    kitty.enable = true;
+    alacritty.enable = true;
 
     # Enhanced Git configuration for development
     git = {
@@ -65,134 +69,134 @@
     };
 
     # Advanced shell configuration for development
-    bash = {
-      enable = true;
-
-      shellAliases = {
-        # Enhanced listing
-        ll = "eza -l --git";
-        la = "eza -la --git";
-        tree = "eza --tree --git-ignore";
-
-        # Navigation
-        ".." = "cd ..";
-        "..." = "cd ../..";
-        "...." = "cd ../../..";
-
-        # NixOS development
-        rebuild = "sudo nixos-rebuild switch --flake .";
-        rebuild-test = "sudo nixos-rebuild test --flake .";
-        update = "nix flake update";
-        develop = "nix develop";
-
-        # Development shortcuts
-        code = "code .";
-        serve = "python3 -m http.server 8000";
-        ports = "ss -tuln";
-
-        # Docker shortcuts (if docker is enabled)
-        dps = "docker ps";
-        di = "docker images";
-        dex = "docker exec -it";
-
-        # Git shortcuts
-        g = "git";
-        gs = "git status";
-        ga = "git add";
-        gc = "git commit";
-        gp = "git push";
-        gl = "git log --oneline -10";
-      };
-
-      bashrcExtra = ''
-        # Development-focused prompt with git info
-        parse_git_branch() {
-          git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
-        }
-        export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\[\033[01;31m\]\$(parse_git_branch)\[\033[00m\]\$ "
-
-        # History settings optimized for development
-        export HISTSIZE=50000
-        export HISTFILESIZE=100000
-        export HISTCONTROL=ignoredups:erasedups
-        shopt -s histappend
-
-        # Development environment variables
-        export EDITOR="nvim"
-        export VISUAL="nvim"
-
-        # Node.js settings
-        export NODE_OPTIONS="--max-old-space-size=8192"
-
-        # Python settings
-        export PYTHONDONTWRITEBYTECODE=1
-
-        # Go settings
-        export GOPATH="$HOME/go"
-        export PATH="$PATH:$GOPATH/bin"
-
-        # Rust settings
-        export PATH="$PATH:$HOME/.cargo/bin"
-      '';
-
-      historyControl = [
-        "ignoredups"
-        "erasedups"
-      ];
-      historySize = 50000;
-      historyFileSize = 100000;
-    };
-    # Enhanced command line tools
-    eza = {
-      enable = true;
-      aliases = {
-        ls = "eza --git";
-        ll = "eza -l --git";
-        la = "eza -la --git";
-        tree = "eza --tree --git-ignore";
-      };
-    };
-
-    bat = {
-      enable = true;
-      config = {
-        theme = "TwoDark";
-        pager = "less -FR";
-      };
-    };
-
-    fd.enable = true;
-    ripgrep.enable = true;
-
-    # System monitoring
-    htop.enable = true;
-    btop.enable = true;
-
-    # Directory navigation
-    zoxide.enable = true;
-
-    # Fuzzy finder for development
-    fzf = {
-      enable = true;
-      defaultCommand = "fd --type f";
-      defaultOptions = [
-        "--height 40%"
-        "--border"
-      ];
-    };
-
-    # Modern ls alternative
-    lsd = {
-      enable = true;
-      settings = {
-        date = "relative";
-        ignore-globs = [
-          ".git"
-          ".hg"
-        ];
-      };
-    };
-
+    # bash = {
+    #   enable = true;
+    #
+    #   shellAliases = {
+    #     # Enhanced listing
+    #     ll = "eza -l --git";
+    #     la = "eza -la --git";
+    #     tree = "eza --tree --git-ignore";
+    #
+    #     # Navigation
+    #     ".." = "cd ..";
+    #     "..." = "cd ../..";
+    #     "...." = "cd ../../..";
+    #
+    #     # NixOS development
+    #     rebuild = "sudo nixos-rebuild switch --flake .";
+    #     rebuild-test = "sudo nixos-rebuild test --flake .";
+    #     update = "nix flake update";
+    #     develop = "nix develop";
+    #
+    #     # Development shortcuts
+    #     code = "code .";
+    #     serve = "python3 -m http.server 8000";
+    #     ports = "ss -tuln";
+    #
+    #     # Docker shortcuts (if docker is enabled)
+    #     dps = "docker ps";
+    #     di = "docker images";
+    #     dex = "docker exec -it";
+    #
+    #     # Git shortcuts
+    #     g = "git";
+    #     gs = "git status";
+    #     ga = "git add";
+    #     gc = "git commit";
+    #     gp = "git push";
+    #     gl = "git log --oneline -10";
+    #   };
+    #
+    #   bashrcExtra = ''
+    #     # Development-focused prompt with git info
+    #     parse_git_branch() {
+    #       git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
+    #     }
+    #     export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\[\033[01;31m\]\$(parse_git_branch)\[\033[00m\]\$ "
+    #
+    #     # History settings optimized for development
+    #     export HISTSIZE=50000
+    #     export HISTFILESIZE=100000
+    #     export HISTCONTROL=ignoredups:erasedups
+    #     shopt -s histappend
+    #
+    #     # Development environment variables
+    #     export EDITOR="nvim"
+    #     export VISUAL="nvim"
+    #
+    #     # Node.js settings
+    #     export NODE_OPTIONS="--max-old-space-size=8192"
+    #
+    #     # Python settings
+    #     export PYTHONDONTWRITEBYTECODE=1
+    #
+    #     # Go settings
+    #     export GOPATH="$HOME/go"
+    #     export PATH="$PATH:$GOPATH/bin"
+    #
+    #     # Rust settings
+    #     export PATH="$PATH:$HOME/.cargo/bin"
+    #   '';
+    #
+    #   historyControl = [
+    #     "ignoredups"
+    #     "erasedups"
+    #   ];
+    #   historySize = 50000;
+    #   historyFileSize = 100000;
+    # };
+    # # Enhanced command line tools
+    # eza = {
+    #   enable = true;
+    #   # aliases = {
+    #   #   ls = "eza --git";
+    #   #   ll = "eza -l --git";
+    #   #   la = "eza -la --git";
+    #   #   tree = "eza --tree --git-ignore";
+    #   # };
+    # };
+    #
+    # bat = {
+    #   enable = true;
+    #   config = {
+    #     theme = "TwoDark";
+    #     pager = "less -FR";
+    #   };
+    # };
+    #
+    # fd.enable = true;
+    # ripgrep.enable = true;
+    #
+    # # System monitoring
+    # htop.enable = true;
+    # btop.enable = true;
+    #
+    # # Directory navigation
+    # zoxide.enable = true;
+    #
+    # # Fuzzy finder for development
+    # fzf = {
+    #   enable = true;
+    #   defaultCommand = "fd --type f";
+    #   defaultOptions = [
+    #     "--height 40%"
+    #     "--border"
+    #   ];
+    # };
+    #
+    # # Modern ls alternative
+    # # lsd = {
+    # #   enable = true;
+    # #   settings = {
+    # #     date = "relative";
+    # #     ignore-globs = [
+    # #       ".git"
+    # #       ".hg"
+    # #     ];
+    # #   };
+    # # };
+    #
     # SSH with development-friendly settings
     ssh = {
       enable = true;
@@ -221,7 +225,7 @@
 
     # GPG for signing commits
     gpg = {
-      enable = true;
+      enable = false;
     };
   };
 
@@ -246,24 +250,24 @@
   };
 
   # Development environment variables
-  home.sessionVariables = {
-    EDITOR = "nvim";
-    VISUAL = "nvim";
-    BROWSER = "firefox";
-    TERMINAL = "kitty";
-
-    # Development paths
-    PROJECTS_DIR = "${config.home.homeDirectory}/Code";
-
-    # Language-specific variables
-    NODE_OPTIONS = "--max-old-space-size=8192";
-    PYTHONDONTWRITEBYTECODE = "1";
-
-    # History settings
-    HISTCONTROL = "ignoredups:erasedups";
-    HISTSIZE = "50000";
-    HISTFILESIZE = "100000";
-  };
+  # home.sessionVariables = {
+  #   EDITOR = "nvim";
+  #   VISUAL = "nvim";
+  #   BROWSER = "firefox";
+  #   TERMINAL = "kitty";
+  #
+  #   # Development paths
+  #   PROJECTS_DIR = "${config.home.homeDirectory}/Code";
+  #
+  #   # Language-specific variables
+  #   NODE_OPTIONS = "--max-old-space-size=8192";
+  #   PYTHONDONTWRITEBYTECODE = "1";
+  #
+  #   # History settings
+  #   HISTCONTROL = "ignoredups:erasedups";
+  #   HISTSIZE = "50000";
+  #   HISTFILESIZE = "100000";
+  # };
 
   # Create common development directories
   home.file = {

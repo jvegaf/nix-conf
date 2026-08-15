@@ -51,7 +51,7 @@ in
         init.defaultBranch = "main";
         pull.rebase = true;
         push.autoSetupRemote = true;
-        core.editor = "vim";
+        core.editor = "nvim";
         merge.conflictstyle = "diff3";
         diff.colorMoved = "default";
         branch.autosetupmerge = "always";
@@ -130,7 +130,7 @@ in
 
   # Common environment variables
   home.sessionVariables = {
-    EDITOR = lib.mkDefault "vim";
+    EDITOR = lib.mkDefault "nvim";
     BROWSER = lib.mkDefault "firefox";
     TERMINAL = lib.mkDefault "alacritty"; # Can be overridden by specialized profiles
   };

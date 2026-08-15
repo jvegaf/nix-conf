@@ -11,6 +11,7 @@
       experimental-features = [
         "nix-command"
         "flakes"
+        "cgroups"
       ];
 
       # Optimise storage automatically
