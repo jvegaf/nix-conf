@@ -15,7 +15,7 @@
       cmake # Cross-platform build system
 
       # Language Support
-      nodejs_22 # Node.js runtime
+      nodejs # Node.js runtime
       python3 # Python interpreter
 
       # Development Utilities

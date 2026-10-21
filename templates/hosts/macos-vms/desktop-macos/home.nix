@@ -1,0 +1,30 @@
+# Home Manager configuration for macOS Desktop VM
+# VM user environment
+
+{ pkgs, ... }:
+
+{
+  # This is a VM configuration, so we just import common home configuration
+  imports = [
+    ../../common/home
+  ];
+
+  # VM-specific overrides
+  home = {
+    username = "nixos";
+    homeDirectory = "/home/nixos";
+    stateVersion = "26.05";
+  };
+
+  # VM-specific packages
+  home.packages = with pkgs; [
+    # VM guest tools
+    spice-vdagent
+
+    # Development tools for macOS VM testing
+    git
+    vim
+    curl
+    wget
+  ];
+}

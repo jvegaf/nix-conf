@@ -10,7 +10,7 @@
       firefox # Open-source browser
 
       # Office and Productivity
-      libreoffice # Office suite
+      # libreoffice # Office suite
       evince # PDF viewer
 
       # File Management
@@ -20,14 +20,14 @@
       vlc # Video player
 
       # Graphics and Design
-      gimp # Image editor
-      inkscape # Vector graphics
+      # gimp # Image editor
+      # inkscape # Vector graphics
 
       # Text Editors
-      gedit # Simple GUI text editor
+      # gedit # Simple GUI text editor
 
       # System Tools
-      gnome-system-monitor # System monitor GUI
+      # gnome-system-monitor # System monitor GUI
 
       # Archive Management
       file-roller # Archive manager

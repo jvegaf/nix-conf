@@ -9,7 +9,7 @@
     # ../../modules/presets
     ../../modules/core
     ../../modules/desktop
-    ../../modules/hardware/
+    ../../modules/hardware
     ../../modules/development
   ];
 
@@ -62,7 +62,15 @@
   home-manager.users.th3g3ntl3man = import ./home.nix;
   # Host-specific customizations (override preset defaults)
   # Example:
-  environment.systemPackages = with pkgs; [ neovim yazi git zellij curl wget tree ];
+  environment.systemPackages = with pkgs; [
+    neovim
+    yazi
+    git
+    zellij
+    curl
+    wget
+    tree
+  ];
   # services.myservice.enable = true;
 
   # Host-specific hardware configuration
